@@ -95,6 +95,11 @@ py_binary(
     precompile = "disabled",
     data = [
         "@python//:python_interpreter",
+        # Full sibling runtime (DLLs/Lib/DLLs) - without this, runfiles only
+        # contain the bare python.exe and it crashes with
+        # STATUS_DLL_NOT_FOUND (exit code 3221225781). See
+        # product-tools/python/BUILD.bazel's python_runtime_files docstring.
+        "@python//:python_runtime_files",
         "pyproject.toml",
         "requirements_build_extras.txt",
     ],
@@ -115,6 +120,8 @@ py_binary(
     precompile = "disabled",
     data = [
         "@python//:python_interpreter_linux",
+        # Full sibling runtime - see the Windows target's comment above.
+        "@python//:python_runtime_files_linux",
         "pyproject.toml",
         "requirements_build_extras.txt",
     ],
